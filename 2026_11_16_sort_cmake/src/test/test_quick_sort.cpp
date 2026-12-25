@@ -28,12 +28,12 @@ TEST(Equal, with_equal_and_negative_elements) {
 }
 
 TEST(Equal, reversed_array) {
-    const int actual_size = 24;
+    const int actual_size = 257;
     int actual[actual_size];
     int expected[actual_size];
     for (int i = 0; i < actual_size; i++) {
-        actual[i] = actual_size - i;
-        expected[i] = i + 1;
+        actual[i] = 128 - i;
+        expected[i] = i - 128;
     }
 
     biv::quick_sort(actual, actual_size);

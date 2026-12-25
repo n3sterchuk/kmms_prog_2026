@@ -5,6 +5,11 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_SUPPRESS_REGENERATION true)
 
+# В Windows DLL и исполняемые файлы должны находиться рядом.
+if(WIN32)
+    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+endif()
+
 set(BUILD_GMOCK OFF CACHE BOOL "Build GoogleMock" FORCE)
 add_subdirectory(../lib/googletest googletest)
 
